@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KoboDesk – Close your shop sales, expenses & debtors in 60 seconds</title>
+<meta name="description" content="Daily sales, expenses, credit tracking, invoices and debtor reminders for Nigerian shops. Works offline. ₦50/day.">
+<meta name="theme-color" content="#064e3b">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KoboDesk"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --g9:#022c22;--g8:#064e3b;--g7:#047857;--g6:#059669;--g1:#d1fae5;--g0:#ecfdf5;
+  --a:#fbbf24;--a2:#f59e0b;--ink:#0f172a;--mut:#64748b;--bd:#e2e8f0;--bg:#f1f5f9;
+  --r:18px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:all .16s ease}
+.w{max-width:1060px;margin:auto;padding:0 20px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:13px;font-weight:700;background:var(--a);color:var(--g9);box-shadow:0 4px 12px -2px #0002}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn:active{transform:translateY(0)}
+.btn.alt{background:linear-gradient(135deg,var(--g7),var(--g8));color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--bd);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn.xs{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Landing */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:21px;color:#fff;letter-spacing:-.02em}
+.logo i{font-style:normal;width:38px;height:38px;border-radius:11px;background:var(--a);color:var(--g9);display:grid;place-items:center;box-shadow:0 6px 16px #0003}
+.logo b{color:var(--a)}
+.hero{background:radial-gradient(circle at 82% 10%,#065f46,transparent 52%),linear-gradient(160deg,var(--g9),var(--g8));color:#fff;padding-bottom:72px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.1;letter-spacing:-.025em;max-width:820px;margin:40px auto 16px;text-align:center}
+.hero h1 em{font-style:normal;color:var(--a)}
+.hero p.lead{max-width:610px;margin:auto;text-align:center;color:#a7f3d0;font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.chips{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#6ee7b7}
+section{padding:64px 0}
+h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.015em;text-align:center}
+.sub{text-align:center;color:var(--mut);max-width:560px;margin:8px auto 36px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:24px;box-shadow:0 4px 20px -8px #0f172a14}
+.card h3{font-size:17px;margin:12px 0 6px}.card p{color:var(--mut);font-size:15px}
+.ic{width:46px;height:46px;border-radius:13px;background:var(--g1);display:grid;place-items:center;font-size:22px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:700px;margin:auto}
+.price .card{text-align:center}.price .big{font-size:38px;font-weight:800}.price .hot{border:2px solid var(--g7);position:relative}
+.tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--a);color:var(--g9);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px}
+footer{background:var(--g9);color:#6ee7b7;text-align:center;padding:28px 20px;font-size:14px}
+
+/* App Shell */
+#app{display:none;min-height:100vh;padding-bottom:56px}
+.top{background:linear-gradient(155deg,var(--g9),var(--g8));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 80px}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:#065f46;color:#a7f3d0;letter-spacing:.03em}
+.pill.off{background:#78350f;color:#fde68a}
+.sum{margin-top:-62px;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:20px;box-shadow:0 16px 36px -14px #022c222e}
+.sum .net{font-size:36px;font-weight:800;color:var(--g8);letter-spacing:-.02em}
+.sum .lbl{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid #e2e8f088;border-radius:14px;padding:11px 13px}
+.stat b{display:block;font-size:16px;margin-top:2px}
+.navgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.navgrid .btn{padding:10px 8px;font-size:13px;border-radius:12px}
+
+/* Segmented Tabs & Forms */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e2e8f0;padding:5px;border-radius:14px;margin:18px 0 14px}
+.seg button{padding:10px;border-radius:10px;background:none;font-weight:700;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--g8);box-shadow:0 2px 6px #0f172a18}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:0 4px 16px -8px #0f172a14}
+form.f{display:grid;gap:10px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g7);box-shadow:0 0 0 3px #04785722}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h4{margin:22px 0 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+
+/* List Items */
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:13px 15px;margin-bottom:8px;box-shadow:0 2px 8px -4px #0f172a0d}
+.li small{color:var(--mut);display:block;font-size:12.5px;margin-top:2px}
+.amt{font-weight:800;white-space:nowrap;font-size:15px}
+.amt.s{color:var(--g7)}.amt.e{color:#e11d48}.amt.d{color:#d97706}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.empty{text-align:center;color:var(--mut);padding:20px;font-size:14px;background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
+
+/* Modals with Universal Close Button */
+dialog{border:0;border-radius:24px;padding:24px;max-width:440px;width:calc(100% - 28px);box-shadow:0 32px 80px #022c2255;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0f172a99;backdrop-filter:blur(5px)}
+dialog.big{max-width:560px;max-height:90vh;overflow:auto}
+.dlg-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.dlg-hd h3{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0}
+.xbtn{width:34px;height:34px;border-radius:10px;background:#f1f5f9;color:var(--mut);display:grid;place-items:center;font-weight:800;font-size:16px;flex-shrink:0}
+.xbtn:hover{background:#e2e8f0;color:var(--ink)}
+dialog form{display:grid;gap:10px;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:10px;background:#f1f5f9;padding:4px;border-radius:12px}
+.tabs button{flex:1;padding:9px 8px;border-radius:9px;background:transparent;font-weight:700;font-size:13px;color:var(--mut)}
+.tabs .on{background:var(--g8);color:#fff;box-shadow:0 2px 6px #0002}
+
+/* Report Box & Share Grid */
+.msg{white-space:pre-line;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;font-size:13.5px;margin:12px 0;max-height:42vh;overflow:auto;line-height:1.5}
+.share-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.err{color:#e11d48;font-size:13px;min-height:18px;font-weight:500}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:13px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:92%;box-shadow:0 12px 30px #0004}
+#toast.on{opacity:1}
+.plans{display:grid;gap:10px;margin-top:14px}
+.plans button{padding:16px;border-radius:14px;background:#fff;border:2px solid var(--bd);text-align:left;font-weight:700}
+.plans button:hover{border-color:var(--g7);background:var(--g0)}
+
+/* Mockups & Charts */
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;justify-items:center}
+.ph{width:100%;max-width:290px;background:#0f172a;border-radius:38px;padding:10px;box-shadow:0 25px 50px -12px #064e3b66}
+.sc{background:var(--bg);border-radius:30px;overflow:hidden;font-size:12px;min-height:430px}
+.sb{background:var(--g8);color:#fff;display:flex;justify-content:space-between;padding:10px 18px 6px;font-size:11px;font-weight:600}
+.hd{background:var(--g8);color:#fff;padding:4px 14px 16px;border-radius:0 0 22px 22px}
+.hd small{color:#a7f3d0}.hd .n{background:#022c22cc;border:1px solid #047857;border-radius:14px;padding:10px 12px;margin-top:10px}.hd .n b{display:block;font-size:24px;color:var(--a)}
+.bd{padding:12px;display:grid;gap:8px}.bx{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:8px}.rw+.rw{border-top:1px solid var(--bd)}
+.mini{background:var(--g7);color:#fff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;display:inline-block}
+.wa{background:#efeae2;padding:14px;min-height:300px}.wa p{background:#d9fdd3;border-radius:14px 0 14px 14px;padding:11px;font-size:12px;line-height:1.45}
+.cap{text-align:center;margin-top:14px;font-weight:700}
+[hidden]{display:none!important}
+.bar{background:linear-gradient(180deg,var(--g6),var(--g8));border-radius:5px 5px 0 0;min-height:3px}
+.chart{display:flex;gap:4px;align-items:flex-end;height:115px;padding:10px 6px 0;background:var(--bg);border-radius:14px;border:1px solid var(--bd)}
+.chart>div{flex:1;text-align:center;font-size:9px;color:var(--mut)}
+.pill2{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--g1);color:var(--g8);white-space:nowrap}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#fef3c7;color:#92400e;display:inline-block;margin-left:6px}
+.badge.ok{background:var(--g1);color:var(--g8)}
+
+@media (display-mode:window-controls-overlay){
+  html{background:#064e3b}
+  body{padding-top:env(titlebar-area-height,33px)}
+  body::before{content:"";position:fixed;top:0;left:env(titlebar-area-x,0);width:env(titlebar-area-width,100%);height:env(titlebar-area-height,33px);background:#064e3b;-webkit-app-region:drag;app-region:drag;z-index:60}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING SITE -->
+<div id="site">
+<header class="hero"><div class="w">
+<nav>
+  <div class="logo"><i>₦</i><span>Kobo<b>Desk</b></span></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn sm ghost" id="navInstallBtn" data-act="install">📲 Install App</button>
+    <button class="btn sm" data-act="auth">Log in</button>
+  </div>
+</nav>
+<h1>Close your daily sales, expenses &amp; debtors in <em>60 seconds</em>. Just <em>₦50/day</em>.</h1>
+<p class="lead">Stop losing money to forgotten credit sales and messy exercise books. Generate customer invoices, track stock &amp; expenses offline, and send 1-tap WhatsApp reminders.</p>
+<div class="cta">
+  <button class="btn" data-act="auth" data-m="register">Start 14-day free trial →</button>
+  <a class="btn alt" href="#how">See how it works</a>
+</div>
+<div class="chips"><span>✓ Installable offline PWA</span><span>✓ Downloadable PDF invoices</span><span>✓ Credit &amp; stock tracking</span></div>
+</div></header>
+
+<section id="how"><div class="w"><h2>Everything a busy shop needs. Nothing it doesn't.</h2><p class="sub">Built for provision stores, boutiques, POS agents and wholesalers.</p>
+<div class="grid3">
+<div class="card"><div class="ic">🧾</div><h3>Instant PDF Invoices</h3><p>Download or share branded invoices with your shop name, address, phone number, items bought, and payment status.</p></div>
+<div class="card"><div class="ic">📒</div><h3>Credit &amp; Stock Control</h3><p>Log items sold on cash or credit. Stock automatically updates and debtors get polite WhatsApp reminders in one tap.</p></div>
+<div class="card"><div class="ic">📶</div><h3>Offline-First PWA</h3><p>Install directly onto your phone or laptop. Record sales and expenses with zero data; entries sync when back online.</p></div>
+</div></div></section>
+
+<section><div class="w"><h2>See KoboDesk in action</h2><p class="sub">This is what your shop screen looks like at closing time.</p>
+<div class="mk">
+<div><div class="ph"><div class="sc"><div class="sb"><span>6:42 PM</span><span>OFFLINE OK · 94%</span></div>
+<div class="hd"><small>Wed, 25 Nov • Balogun Shop 2</small><div><b>Daily Shop Close</b></div><div class="n"><small>Net daily profit</small><b>₦173,500</b><small>Sales ₦185,500 − Expenses ₦12,000</small></div></div>
+<div class="bd"><div class="bx"><div class="rw"><span>Cash in drawer</span><b>₦72,000</b></div><div class="rw"><span>Transfer / POS</span><b>₦113,500</b></div></div>
+<div class="bx"><div class="rw"><span>Generator fuel</span><b style="color:#e11d48">−₦6,000</b></div><div class="rw"><span>Transport</span><b style="color:#e11d48">−₦3,500</b></div><div class="rw"><span>Nylon bags</span><b style="color:#e11d48">−₦2,500</b></div></div>
+<div class="mini" style="text-align:center;padding:10px;background:var(--a);color:var(--g9)">Close day &amp; share report</div></div></div></div><div class="cap">1. Close your day</div></div>
+<div><div class="ph"><div class="sc"><div class="sb"><span>6:50 PM</span><span>ONLINE · 91%</span></div>
+<div class="hd"><small>Credit sales</small><div><b>Debtors owing you</b></div><div class="n"><small>Total outstanding</small><b>₦47,500</b><small>3 customers</small></div></div>
+<div class="bd"><div class="bx"><div class="rw"><span><b>Mama Chidi</b><br><small>2 bags Rice · 12 Nov</small></span><span><b style="color:#d97706">₦18,000</b> <span class="mini">Remind</span></span></div>
+<div class="rw"><span><b>Alhaji Musa</b><br><small>18 Nov</small></span><span><b style="color:#d97706">₦22,500</b> <span class="mini">Remind</span></span></div>
+<div class="rw"><span><b>Blessing</b><br><small>23 Nov</small></span><span><b style="color:#d97706">₦7,000</b> <span class="mini">Remind</span></span></div></div></div></div></div><div class="cap">2. Track credit items</div></div>
+<div><div class="ph"><div class="sc"><div class="sb"><span>6:52 PM</span><span>WhatsApp</span></div>
+<div class="wa"><p>Good evening Mama Chidi, a gentle reminder of your outstanding balance of ₦18,000 at Balogun Shop 2. Kindly settle at your earliest convenience. Thank you!</p><div style="text-align:right;font-size:10px;color:#64748b;margin-top:4px">6:52 PM ✓✓</div></div>
+<div class="bd"><div class="mini" style="text-align:center;padding:10px">Send on WhatsApp</div></div></div></div><div class="cap">3. One-tap reminder</div></div>
+</div></div></section>
+
+<section id="pricing" style="background:#fff"><div class="w"><h2>Simple pricing</h2><p class="sub">Recover one forgotten ₦1,000 debt and you've paid for nearly three weeks.</p>
+<div class="price"><div class="card"><h3>Weekly</h3><div class="big">₦350</div><p>Pay as you go</p></div>
+<div class="card hot"><span class="tag">BEST VALUE</span><h3>Monthly</h3><div class="big">₦1,500</div><p>Just ₦50/day</p></div></div>
+<div class="cta"><button class="btn" data-act="auth" data-m="register">Start free, no card needed</button></div></div></section>
+<footer>© KoboDesk · Made for Nigerian shop owners · kobodesk.ng</footer>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app">
+<div class="top"><div class="w"><div class="row">
+  <div>
+    <div style="font-size:12px;color:#a7f3d0" id="date"></div>
+    <b id="shop" style="font-size:19px;letter-spacing:-.01em"></b>
+    <div id="staffTag" style="font-size:11.5px;color:#6ee7b7"></div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+    <span class="pill" id="net">ONLINE</span>
+    <button class="btn sm ghost" id="appInstallBtn" data-act="install" title="Install App">📲</button>
+    <button class="btn sm ghost" data-act="billing" id="pass">Pass</button>
+    <button class="btn sm ghost" data-act="logout">Exit</button>
+  </div>
+</div></div></div>
+
+<div class="w" style="max-width:580px">
+<div class="sum">
+  <div class="lbl">Net profit today</div>
+  <div class="net" id="np"></div>
+  <div class="stats">
+    <div class="stat"><span class="lbl">Sales</span><b id="ts"></b></div>
+    <div class="stat"><span class="lbl">Expenses</span><b id="te"></b></div>
+    <div class="stat"><span class="lbl">Cash</span><b id="tc"></b></div>
+    <div class="stat"><span class="lbl">Transfer/POS</span><b id="tt"></b></div>
+  </div>
+  <button class="btn" style="width:100%;margin-top:14px" data-act="close">Close day &amp; share report</button>
+</div>
+
+<div class="navgrid">
+  <button class="btn ghost" data-v="insights">📊 Reports</button>
+  <button class="btn ghost" data-v="stock">📦 Stock</button>
+  <button class="btn ghost" data-v="account">👤 Account</button>
+</div>
+
+<div class="seg" id="seg">
+  <button data-t="sale" class="on">+ Sale</button>
+  <button data-t="expense">+ Expense</button>
+  <button data-t="debt">+ Credit</button>
+</div>
+
+<div class="panel">
+<form class="f" id="ef" autocomplete="off">
+  <div class="two" id="irow" hidden>
+    <select name="item" id="itemsel"></select>
+    <input name="qty" type="number" step="any" min="0" placeholder="Qty bought">
+  </div>
+  <input name="amount" type="number" inputmode="numeric" min="1" placeholder="Amount (₦)" required>
+  <div class="two" id="mrow">
+    <select name="method"><option value="cash">Cash</option><option value="transfer">Transfer / POS</option></select>
+    <input name="note" id="notein" placeholder="Note / item details (optional)">
+  </div>
+  <div class="two" id="drow" hidden>
+    <input name="party" placeholder="Customer name *">
+    <input name="phone" type="tel" placeholder="WhatsApp number">
+  </div>
+  <button class="btn alt" id="addbtn">Add sale</button>
+</form>
+</div>
+
+<h4><span>Debtors owing you</span><span id="owe" style="color:#d97706"></span></h4>
+<div id="debts"></div>
+
+<h4><span>Today's transactions</span><span id="txcount"></span></h4>
+<div id="list"></div>
+</div></div>
+
+<!-- PWA INSTALLATION POP-UP -->
+<dialog id="instd">
+  <div class="dlg-hd">
+    <div>
+      <h3>Install KoboDesk App</h3>
+      <p style="color:var(--mut);font-size:13.5px;margin-top:2px">Add KoboDesk to your home screen for instant offline access and fast invoice generation.</p>
+    </div>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <div style="background:var(--g0);border:1px solid var(--g1);border-radius:14px;padding:14px;margin:12px 0;font-size:13.5px">
+    <div style="font-weight:700;color:var(--g8);margin-bottom:6px">Why install?</div>
+    <ul style="padding-left:18px;color:var(--ink);display:grid;gap:4px">
+      <li>Opens full-screen like a native mobile or desktop app</li>
+      <li>Works smoothly even with zero internet connection</li>
+      <li>One-tap shortcuts for Sales, Expenses, Credit &amp; Daily Close</li>
+    </ul>
+  </div>
+  <div id="instPromptBox">
+    <button type="button" class="btn alt" id="instTrigger" style="width:100%">Install Now</button>
+  </div>
+  <div id="instManualBox" hidden style="background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:13px;color:var(--mut)">
+    <b style="color:var(--ink);display:block;margin-bottom:4px">How to install on your browser:</b>
+    <span id="instHint">Tap your browser menu (<b>⋮</b> or <b>Share ↑</b>) and choose <b>"Add to Home Screen"</b> or <b>"Install App"</b>.</span>
+  </div>
+  <button type="button" class="btn ghost" style="width:100%;margin-top:10px" onclick="dismissInstall()">Maybe later</button>
+</dialog>
+
+<!-- AUTH MODAL (REGISTER / OWNER LOGIN / PASSWORDLESS STAFF LOGIN) -->
+<dialog id="auth">
+  <div class="dlg-hd">
+    <h3 id="at">Create your shop account</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <div class="tabs">
+    <button data-m="register" class="on">New Shop</button>
+    <button data-m="login">Owner Login</button>
+    <button data-m="staff-login">Staff Login</button>
+  </div>
+  <form id="af">
+    <input name="shop" placeholder="Shop name *" id="shopin">
+    <input name="shopAddress" placeholder="Shop address (for invoices)" id="addrin">
+    <input name="shopPhone" type="tel" placeholder="Shop phone (for invoices, optional)" id="sphonein" hidden>
+    <input name="phone" type="tel" placeholder="WhatsApp phone number *" id="phonein" required>
+    <input name="name" placeholder="Your Staff Name *" id="snamein" hidden>
+    <input name="position" placeholder="Your Position (e.g. Cashier, Sales Rep) *" id="sposin" hidden>
+    <input name="password" type="password" placeholder="Password (min 6 characters)" id="pwin" minlength="6" required autocomplete="current-password">
+    <input name="ref" id="refin" placeholder="Referral code (optional)" autocapitalize="characters">
+    <div class="err" id="aerr"></div>
+    <a href="#" id="forgot" hidden style="text-align:center;font-size:13px;color:var(--g7);font-weight:600">Forgot password?</a>
+    <button class="btn alt" id="asub">Start 14-day free trial</button>
+  </form>
+</dialog>
+
+<!-- BILLING MODAL -->
+<dialog id="bill">
+  <div class="dlg-hd">
+    <h3>KoboDesk Pass</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <p id="bst" style="color:#64748b;font-size:14px"></p>
+  <div class="two" style="grid-template-columns:1fr auto;margin-top:10px">
+    <input id="promo" placeholder="Promo code (optional)" autocapitalize="characters">
+    <button class="btn sm alt" id="promoBtn" type="button">Apply</button>
+  </div>
+  <div id="promoMsg" class="err"></div>
+  <div class="plans">
+    <button data-plan="weekly">Weekly pass · ₦350<br><small style="color:#64748b;font-weight:500">7 days of full access</small></button>
+    <button data-plan="monthly">Monthly pass · ₦1,500<br><small style="color:#64748b;font-weight:500">Just ₦50/day · best value</small></button>
+  </div>
+  <button class="btn ghost" style="width:100%;margin-top:12px" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+
+<!-- CLOSING REPORT & MULTI-SHARE MODAL -->
+<dialog id="cd" class="big">
+  <div class="dlg-hd">
+    <h3>Today's Closing Report</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <div class="msg" id="cmsg"></div>
+  <div class="share-grid">
+    <button class="btn" id="cwa">💬 WhatsApp</button>
+    <button class="btn alt" id="cshare">📤 Share Anywhere</button>
+    <button class="btn ghost" id="ccopy">📋 Copy Text</button>
+    <button class="btn ghost" id="cpdf">📄 Download PDF</button>
+  </div>
+</dialog>
+
+<!-- REPORTS / INSIGHTS MODAL WITH DROPDOWN SELECTION -->
+<dialog id="insd" class="big">
+  <div class="dlg-hd">
+    <h3>📊 Shop Reports</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <div id="insb"></div>
+  <button class="btn ghost" style="width:100%;margin-top:12px" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+
+<!-- STOCK MODAL -->
+<dialog id="stockd" class="big">
+  <div class="dlg-hd">
+    <h3>📦 Stock Inventory</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <div id="stockb"></div>
+  <button class="btn ghost" style="width:100%;margin-top:12px" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+
+<!-- ACCOUNT & STAFF MODAL -->
+<dialog id="accd" class="big">
+  <div class="dlg-hd">
+    <h3>👤 Shop &amp; Account</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <div id="accb"></div>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="this.closest('dialog').close()">Close</button>
+</dialog>
+
+<!-- OTP PASSWORD RESET MODAL -->
+<dialog id="otp">
+  <div class="dlg-hd">
+    <h3>Reset Password</h3>
+    <button type="button" class="xbtn" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  </div>
+  <p style="color:var(--mut);font-size:14px">We'll send a 6-digit code by SMS.</p>
+  <form id="of">
+    <input name="phone" type="tel" placeholder="Your phone number" required>
+    <div id="ostep2" style="display:none;gap:10px">
+      <input name="code" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+      <input name="password" type="password" minlength="6" placeholder="New password">
+    </div>
+    <div class="err" id="oerr"></div>
+    <button class="btn alt" id="osub">Send code</button>
+    <button type="button" class="btn ghost" onclick="this.closest('dialog').close()">Cancel</button>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ngn=n=>"₦"+Math.round(n||0).toLocaleString("en-NG"),today=()=>new Date().toLocaleDateString("en-CA");
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const S={
+  token:localStorage.kd_token||"",
+  user:ls("kd_user",null),
+  entries:ls("kd_entries",[]),
+  queue:ls("kd_queue",[]),
+  type:"sale",
+  mode:"register",
+  syncing:false,
+  stock:ls("kd_stock",[]),
+  promo:"",
+  range:7,
+  reportView:"all",
+  deferredPrompt:null
+};
+const persist=()=>{localStorage.kd_entries=JSON.stringify(S.entries);localStorage.kd_queue=JSON.stringify(S.queue);localStorage.kd_user=JSON.stringify(S.user);localStorage.kd_stock=JSON.stringify(S.stock||[]);bgMirror()};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+""+Math.random().toString(36).slice(2)).replace(/-/g,"").slice(0,32);
+
+/* Close any dialog when clicking outside on the backdrop */
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+
+/* PWA Install Pop-up Handling */
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+function updateInstallUI(){
+  const installed=isStandalone();
+  if($("#navInstallBtn"))$("#navInstallBtn").hidden=installed;
+  if($("#appInstallBtn"))$("#appInstallBtn").hidden=installed;
+  if($("#instPromptBox"))$("#instPromptBox").hidden=!S.deferredPrompt;
+  if($("#instManualBox"))$("#instManualBox").hidden=!!S.deferredPrompt;
+  if(!S.deferredPrompt&&$("#instHint")){
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    $("#instHint").innerHTML=ios
+      ?'On iPhone/iPad: tap the <b>Share ↑</b> button in Safari, scroll down, and tap <b>"Add to Home Screen"</b>.'
+      :'Tap your browser menu (<b>⋮</b>) and select <b>"Install App"</b> or <b>"Add to Home Screen"</b>.';
+  }
+}
+function openInstallModal(){updateInstallUI();if(!$("#instd").open)$("#instd").showModal()}
+function dismissInstall(){localStorage.kd_inst_dismissed=String(Date.now());$("#instd").close()}
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  S.deferredPrompt=e;
+  updateInstallUI();
+  const last=Number(localStorage.kd_inst_dismissed||0);
+  if(!isStandalone()&&Date.now()-last>3*864e5){
+    setTimeout(()=>{if(!document.querySelector("dialog[open]"))openInstallModal()},1800);
+  }
+});
+window.addEventListener("appinstalled",()=>{S.deferredPrompt=null;$("#instd").close();updateInstallUI();toast("KoboDesk installed successfully! 🎉")});
+$("#instTrigger").onclick=async()=>{
+  if(!S.deferredPrompt)return;
+  S.deferredPrompt.prompt();
+  const res=await S.deferredPrompt.userChoice.catch(()=>({}));
+  if(res&&res.outcome==="accepted")S.deferredPrompt=null;
+  $("#instd").close();
+  updateInstallUI();
+};
+
+async function api(p,o={}){
+  const r=await fetch("/api"+p,{method:o.method||"GET",headers:{"content-type":"application/json",...(S.token?{authorization:"Bearer "+S.token}:{})},body:o.body?JSON.stringify(o.body):undefined});
+  const d=await r.json().catch(()=>({}));
+  if((r.status===401||r.status===403)&&S.token&&!p.startsWith("/auth")){logout(true);toast(d.error||"Please log in again")}
+  if(!r.ok){const e=new Error(d.error||"Request failed");e.status=r.status;throw e}
+  return d;
+}
+const all=()=>{const m=new Map(S.entries.map(e=>[e.id,e]));S.queue.forEach(e=>m.set(e.id,e));return[...m.values()].filter(e=>!e.del).sort((a,b)=>b.ts-a.ts)};
+function totals(){
+  const t=today(),a=all().filter(e=>e.date===t);let s=0,e=0,c=0,tr=0;
+  a.forEach(x=>{if(x.type==="expense")e+=x.amount;else if(x.type==="sale"||(x.type==="debt"&&x.paid)){s+=x.amount;x.method==="transfer"?tr+=x.amount:c+=x.amount}});
+  const owing=all().filter(x=>x.type==="debt"&&!x.paid);
+  return{a,s,e,c,tr,owing,owed:owing.reduce((n,x)=>n+x.amount,0)};
+}
+function itemLabel(e){
+  if(!e.itemId)return "";
+  const it=S.stock.find(i=>i.id===e.itemId);
+  return it?`${it.name} × ${e.qty}`:(e.qty?`Item × ${e.qty}`:"");
+}
+function render(){
+  const logged=!!S.token&&S.user;
+  $("#site").style.display=logged?"none":"";
+  $("#app").style.display=logged?"block":"none";
+  updateInstallUI();
+  if(!logged)return;
+  const T=totals();
+  $("#shop").textContent=S.user.shop;
+  $("#date").textContent=new Date().toLocaleDateString("en-NG",{weekday:"short",day:"numeric",month:"short"});
+  $("#staffTag").textContent=S.user.role==="staff"?`Signed in: ${S.user.name} (${S.user.position||"Staff"})`:"";
+  $("#np").textContent=ngn(T.s-T.e);$("#ts").textContent=ngn(T.s);$("#te").textContent=ngn(T.e);$("#tc").textContent=ngn(T.c);$("#tt").textContent=ngn(T.tr);$("#owe").textContent=ngn(T.owed);
+  const left=Math.max(0,Math.ceil((Math.max(S.user.trialEnds,S.user.paidUntil||0)-Date.now())/864e5));
+  $("#pass").textContent=S.user.active?left+"d left":"Activate";
+  $("#net").textContent=navigator.onLine?(S.queue.length?"SYNCING "+S.queue.length:"ONLINE"):"OFFLINE";
+  $("#net").classList.toggle("off",!navigator.onLine);
+  $("#txcount").textContent=T.a.length?`${T.a.length} today`:"";
+
+  $("#debts").innerHTML=T.owing.length?T.owing.map(d=>{
+    const il=itemLabel(d);
+    return`<div class="li"><div><b>${esc(d.party||"Customer")}</b><small>${esc(d.date)}${il?" · "+esc(il):""}${d.note?" · "+esc(d.note):""}</small></div>
+    <div class="acts"><span class="amt d">${ngn(d.amount)}</span>
+    <button class="btn xs ghost" data-rcpt="${d.id}" title="Download Credit Invoice">🧾 Invoice</button>
+    ${d.phone?`<button class="btn xs alt" data-remind="${d.id}">Remind</button>`:""}
+    <button class="btn xs ghost" data-paid="${d.id}">Paid</button>
+    ${S.user.role==="staff"?"":`<button class="btn xs ghost" data-del="${d.id}">✕</button>`}</div></div>`;
+  }).join(""):'<div class="empty">No outstanding credit sales. 🎉</div>';
+
+  $("#list").innerHTML=T.a.length?T.a.map(e=>{
+    const k=e.type==="expense"?"e":"s",il=itemLabel(e);
+    const title=e.type==="debt"?"Credit: "+esc(e.party||"Customer"):e.type==="sale"?"Sale":"Expense";
+    const meta=[
+      e.type==="expense"?"Expense":(e.method==="transfer"?"Transfer/POS":"Cash"),
+      il,
+      e.note,
+      e.by
+    ].filter(Boolean).map(esc).join(" · ");
+    return`<div class="li"><div><b>${title}</b><small>${meta}</small></div>
+    <div class="acts"><span class="amt ${e.type==="debt"&&!e.paid?"d":k}">${e.type==="expense"?"−":""}${ngn(e.amount)}</span>
+    ${e.type!=="expense"?`<button class="btn xs ghost" data-rcpt="${e.id}" title="Download Purchase Invoice">🧾 Invoice</button>`:""}
+    ${S.user.role==="staff"?"":`<button class="btn xs ghost" data-edit="${e.id}">✎</button><button class="btn xs ghost" data-del="${e.id}">✕</button>`}</div></div>`;
+  }).join(""):'<div class="empty">No entries recorded today yet.</div>';
+}
+
+async function sync(){
+  if(!S.token||!navigator.onLine||S.syncing)return;
+  S.syncing=true;
+  try{
+    while(S.queue.length){
+      const b=S.queue.slice(0,100);
+      await api("/entries",{method:"POST",body:{entries:b}});
+      const ids=new Set(b.map(x=>x.id));
+      S.queue=S.queue.filter(x=>!ids.has(x.id));
+      persist();
+    }
+    const d=await api("/entries");
+    S.entries=d.entries;S.user=d.user;
+  }catch(e){if(e.status===402&&S.user){S.user={...S.user,active:false};openBill()}}
+  finally{S.syncing=false;persist();render()}
+}
+function add(e){
+  const actor=S.user?(S.user.name?`${S.user.name}${S.user.position?" ("+S.user.position+")":""}`:S.user.phone):"";
+  S.queue.push({id:uid(),date:today(),ts:Date.now(),paid:false,method:"cash",party:"",phone:"",note:"",by:actor,...e});
+  persist();render();sync();
+}
+
+function setMode(m){
+  S.mode=m;
+  document.querySelectorAll("#auth .tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  const isReg=m==="register",isStaffLogin=m==="staff-login";
+  $("#shopin").hidden=!isReg;
+  $("#addrin").hidden=!isReg;
+  $("#refin").hidden=!isReg;
+  $("#snamein").hidden=!isStaffLogin;
+  $("#sposin").hidden=!isStaffLogin;
+  $("#pwin").hidden=isStaffLogin;
+  $("#forgot").hidden=m!=="login";
+
+  $("#shopin").required=isReg;
+  $("#snamein").required=isStaffLogin;
+  $("#sposin").required=isStaffLogin;
+  $("#pwin").required=!isStaffLogin;
+  $("#phonein").placeholder=isStaffLogin?"Shop owner's phone number *":"WhatsApp phone number *";
+
+  $("#asub").textContent=isReg?"Start 14-day free trial":isStaffLogin?"Enter Shop as Staff":"Log in";
+  $("#at").textContent=isReg?"Create your shop account":isStaffLogin?"Staff Sign In":"Welcome back";
+  $("#aerr").textContent="";
+}
+function logout(silent){localStorage.removeItem("kd_token");S.token="";S.user=null;S.entries=[];S.queue=[];S.stock=[];persist();render();if(!silent)toast("Logged out")}
+function openBill(){const u=S.user||{};if(u.role==="staff"){toast("Ask the shop owner to renew the pass");return}$("#bst").textContent=u.active?"Your access is active. Renew any time; time is added to your current balance.":"Your free trial has ended. Choose a pass to keep recording.";if(!$("#bill").open)$("#bill").showModal()}
+
+/* Daily Report Text with Full Transaction Descriptions */
+function report(){
+  const T=totals();
+  const lines=[
+    `*${S.user.shop} – Daily Close Report*`,
+    S.user.shopAddress?`Address: ${S.user.shopAddress}`:"",
+    S.user.shopPhone?`Tel: ${S.user.shopPhone}`:"",
+    new Date().toLocaleDateString("en-NG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),
+    "",
+    `Total Sales: ${ngn(T.s)}`,
+    `  • Cash: ${ngn(T.c)}`,
+    `  • Transfer/POS: ${ngn(T.tr)}`,
+    `Total Expenses: ${ngn(T.e)}`,
+    `*Net Profit: ${ngn(T.s-T.e)}*`,
+    "",
+    `*Transactions Today (${T.a.length}):*`
+  ].filter(v=>v!==null&&v!==undefined);
+
+  if(!T.a.length){
+    lines.push("  No transactions recorded today.");
+  }else{
+    T.a.forEach((e,idx)=>{
+      const kind=e.type==="expense"?"EXPENSE":e.type==="debt"?(e.paid?"CREDIT (PAID)":"CREDIT"):"SALE";
+      const details=[
+        e.party?`Customer: ${e.party}`:"",
+        itemLabel(e),
+        e.note?`Desc: ${e.note}`:"",
+        e.by?`By: ${e.by}`:""
+      ].filter(Boolean).join(" | ");
+      lines.push(`${idx+1}. [${kind}] ${e.type==="expense"?"-":""}${ngn(e.amount)}${details?" — "+details:""}`);
+    });
+  }
+
+  lines.push(
+    "",
+    `Debtors Owing: ${ngn(T.owed)} (${T.owing.length})`,
+    "",
+    `_Generated on KoboDesk.ng_`
+  );
+  return lines.join("\n");
+}
+
+/* Segmented Tabs (Sale, Expense, Credit) */
+function switchEntryTab(type){
+  S.type=type;
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.t===type));
+  $("#drow").hidden=type!=="debt";
+  $("#mrow select").hidden=type==="debt";
+  $("#mrow").style.gridTemplateColumns=type==="debt"?"1fr":"1fr 1fr";
+  $("#notein").placeholder=type==="expense"?"Expense description (e.g. Fuel, Nylon, Transport) *":type==="debt"?"Description / note (optional)":"Item description / note (optional)";
+  refreshItemRow();
+  $("#addbtn").textContent={sale:"Add sale",expense:"Add expense",debt:"Record credit sale"}[type];
+}
+
+document.addEventListener("click",async ev=>{
+  const t=ev.target.closest("button,a");if(!t)return;const a=t.dataset;
+  if(a.act==="install")openInstallModal();
+  else if(a.act==="auth"){setMode(a.m||"login");$("#auth").showModal()}
+  else if(a.m&&t.closest("#auth"))setMode(a.m);
+  else if(a.act==="logout")logout();
+  else if(a.act==="billing")openBill();
+  else if(a.act==="close"){$("#cmsg").textContent=report();$("#cd").showModal()}
+  else if(t.closest("#seg"))switchEntryTab(a.t);
+  else if(a.paid){const e=all().find(x=>x.id===a.paid);if(e){S.queue.push({...e,paid:true,ts:Date.now()});persist();render();sync();toast("Marked as paid")}}
+  else if(a.del){const e=all().find(x=>x.id===a.del);if(e&&confirm("Delete this entry?")){S.queue.push({...e,del:true,ts:Date.now()});persist();render();sync();toast("Deleted")}}
+  else if(a.edit){const e=all().find(x=>x.id===a.edit);const n=Math.round(+(e&&prompt("New amount (₦)",e.amount)));if(e&&n>0){S.queue.push({...e,amount:n});persist();render();sync();toast("Updated")}}
+  else if(a.remind){const e=all().find(x=>x.id===a.remind);const m=`Good evening ${e.party||""}, please a gentle reminder of your outstanding balance of ${ngn(e.amount)} at ${S.user.shop}. Kindly settle at your earliest convenience. Thank you!`;open(`https://wa.me/${e.phone}?text=${encodeURIComponent(m)}`,"_blank","noopener")}
+  else if(a.plan){t.disabled=true;try{const d=await api("/billing/init",{method:"POST",body:{plan:a.plan,code:S.promo||""}});location.href=d.url}catch(e){toast(e.message);t.disabled=false}}
+  else if(t.id==="ccopy"){try{await navigator.clipboard.writeText(report());toast("Report copied to clipboard")}catch{toast("Copy failed")}}
+  else if(t.id==="cwa")open("https://wa.me/?text="+encodeURIComponent(report()),"_blank","noopener");
+  else if(t.id==="cshare"){
+    const txt=report();
+    if(navigator.share){try{await navigator.share({title:S.user.shop+" Daily Report",text:txt})}catch{}}
+    else{await navigator.clipboard.writeText(txt).catch(()=>{});toast("Report copied — paste anywhere to share")}
+  }
+});
+
+$("#ef").onsubmit=ev=>{
+  ev.preventDefault();
+  const f=Object.fromEntries(new FormData(ev.target));
+  const amount=Math.round(+f.amount);
+  if(!(amount>0))return toast("Enter a valid amount");
+  if(S.type==="debt"&&!(f.party||"").trim())return toast("Enter the customer's name");
+  const hasItem=(S.type==="sale"||S.type==="debt")&&!!f.item;
+  add({
+    type:S.type,
+    amount,
+    method:S.type==="debt"?"cash":(f.method||"cash"),
+    note:(f.note||"").trim(),
+    party:(f.party||"").trim(),
+    phone:(f.phone||"").trim(),
+    itemId:hasItem?f.item:"",
+    qty:hasItem?(+f.qty||1):0
+  });
+  ev.target.reset();
+  switchEntryTab(S.type);
+  toast("Saved");
+};
+
+$("#af").onsubmit=async ev=>{
+  ev.preventDefault();
+  const f=Object.fromEntries(new FormData(ev.target)),b=$("#asub");
+  b.disabled=true;$("#aerr").textContent="";
+  try{
+    const endpoint=S.mode==="staff-login"?"/auth/staff-login":"/auth/"+S.mode;
+    const payload=S.mode==="staff-login"?{shopPhone:f.phone,name:f.name,position:f.position}:f;
+    const d=await api(endpoint,{method:"POST",body:payload});
+    if(d.user&&d.user.staff){sessionStorage.setItem("at",d.token);location.href="/admin.html";return}
+    S.token=d.token;localStorage.kd_token=d.token;S.user=d.user;S.entries=[];S.queue=[];S.stock=[];
+    persist();$("#auth").close();ev.target.reset();render();sync();
+    toast(S.mode==="register"?"Welcome! Your 14-day trial has started":"Welcome back, "+(d.user.name||d.user.shop));
+  }catch(e){$("#aerr").textContent=e.message}finally{b.disabled=false}
+};
+addEventListener("online",()=>{render();sync()});addEventListener("offline",render);
+
+/* ===== Stock, Reports Dropdown, Account, Staff (Name + Position), Invoices & PDF ===== */
+const _render=render;render=function(){_render();try{extraRender()}catch(e){console.error(e)}};
+const _sync=sync;sync=async function(){await _sync();if(S.token&&navigator.onLine)await syncExtras()};
+const isStaff=()=>!!S.user&&S.user.role==="staff";
+function extraRender(){if(!S.user||!S.token)return;$("#pass").hidden=isStaff();refreshItemRow()}
+async function syncExtras(){try{const d=await api("/stock");S.stock=d.items;persist();refreshItemRow()}catch(e){}}
+function stockLeft(i){let q=i.qty;S.queue.forEach(e=>{if(e.itemId===i.id&&e.qty&&!S.entries.some(x=>x.id===e.id))q-=e.qty});return Math.round(q*100)/100}
+function refreshItemRow(){
+  const r=$("#irow");if(!r)return;
+  const show=(S.type==="sale"||S.type==="debt")&&S.stock.length>0;
+  r.hidden=!show;
+  const s=$("#itemsel"),c=s.value;
+  s.innerHTML='<option value="">Select item (optional)</option>'+S.stock.map(i=>`<option value="${esc(i.id)}">${esc(i.name)} (${Math.max(0,stockLeft(i))} left · ${ngn(i.price)})</option>`).join("");
+  s.value=c;
+}
+$("#ef").addEventListener("input",ev=>{
+  const n=ev.target.id||ev.target.name;
+  if(n!=="itemsel"&&n!=="qty")return;
+  const it=S.stock.find(i=>i.id===$("#itemsel").value);
+  const q=+$("#ef").qty.value||1;
+  if(it){
+    if(!$("#ef").qty.value)$("#ef").qty.value=1;
+    $("#ef").amount.value=Math.round(it.price*q);
+  }
+});
+
+/* Offline Vector PDF Engine (Invoices & Reports) */
+const pe=s=>String(s==null?"":s).replace(/₦/g,"NGN ").replace(/[^\x20-\x7E]/g,"?").replace(/[\\()]/g,"\\$&");
+function makePdf(lines){
+  const pages=[[]];let y=792;
+  lines.forEach(l=>{
+    const sz=l.s||11;
+    if(y<60){pages.push([]);y=792}
+    pages[pages.length-1].push(`BT /${l.b?"F2":"F1"} ${sz} Tf 48 ${y} Td (${pe(l.t)}) Tj ET`);
+    y-=sz+7;
+  });
+  const o=[];o[1]="<</Type/Catalog/Pages 2 0 R>>";o[2]=`<</Type/Pages/Kids[${pages.map((_,i)=>`${5+2*i} 0 R`).join(" ")}]/Count ${pages.length}>>`;
+  o[3]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>";o[4]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>";
+  pages.forEach((p,i)=>{const c=p.join("\n");o[5+2*i]=`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6+2*i} 0 R>>`;o[6+2*i]=`<</Length ${c.length}>>\nstream\n${c}\nendstream`});
+  let out="%PDF-1.4\n";const off=[];for(let i=1;i<o.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${o[i]}\nendobj\n`}
+  const x=out.length;out+=`xref\n0 ${o.length}\n0000000000 65535 f \n`+off.slice(1).map(v=>String(v).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size ${o.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+  return new Blob([out],{type:"application/pdf"});
+}
+async function savePdf(b,name){
+  const f=new File([b],name,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+}
+
+/* Downloadable Purchase Invoice with Shop Name, Address & Phone Number */
+function invoicePdf(e){
+  const u=S.user||{};
+  const it=S.stock.find(i=>i.id===e.itemId);
+  const status=e.type==="debt"?(e.paid?"PAID (CREDIT SETTLED)":"UNPAID (ON CREDIT)"):"PAID ("+(e.method==="transfer"?"TRANSFER / POS":"CASH")+")";
+  const L=[
+    {t:u.shop||"SHOP INVOICE",s:20,b:1},
+    ...(u.shopAddress?[{t:"Address: "+u.shopAddress,s:11}]:[]),
+    ...(u.shopPhone||u.phone?[{t:"Phone: "+(u.shopPhone||u.phone),s:11}]:[]),
+    {t:"-----------------------------------------------------------------------",s:10},
+    {t:"PURCHASE INVOICE",s:14,b:1},
+    {t:"Invoice No: INV-"+e.id.slice(0,8).toUpperCase(),s:11},
+    {t:"Date: "+e.date,s:11},
+    {t:"Status: "+status,s:11,b:1},
+    {t:" ",s:8},
+    {t:"BILLED TO:",s:11,b:1},
+    {t:"Customer: "+(e.party||"Walk-in Customer"),s:11},
+    ...(e.phone?[{t:"Customer Phone: "+e.phone,s:11}]:[]),
+    {t:" ",s:8},
+    {t:"ITEMS / DESCRIPTION:",s:11,b:1},
+    ...(it?[{t:`• ${it.name}  |  Qty: ${e.qty}  |  Unit Price: ${ngn(it.price)}`,s:11}]:[]),
+    ...(e.note?[{t:`• Description: ${e.note}`,s:11}]:[]),
+    ...(!it&&!e.note?[{t:"• General Purchase",s:11}]:[]),
+    {t:"-----------------------------------------------------------------------",s:10},
+    {t:"TOTAL AMOUNT: "+ngn(e.amount),s:16,b:1},
+    {t:"-----------------------------------------------------------------------",s:10},
+    {t:" ",s:6},
+    ...(e.by?[{t:"Issued by: "+e.by,s:10}]:[]),
+    {t:"Thank you for your patronage!",s:11,b:1},
+    {t:"Generated via KoboDesk.ng",s:9}
+  ];
+  return makePdf(L);
+}
+
+/* Daily Report PDF with Transaction Descriptions */
+function reportPdf(){
+  const T=totals();
+  const L=[
+    {t:(S.user.shop||"Shop")+" - Daily Closing Report",s:18,b:1},
+    ...(S.user.shopAddress?[{t:"Address: "+S.user.shopAddress,s:10}]:[]),
+    ...(S.user.shopPhone?[{t:"Phone: "+S.user.shopPhone,s:10}]:[]),
+    {t:new Date().toDateString(),s:11},
+    {t:" ",s:8},
+    {t:"Total Sales: "+ngn(T.s),s:12,b:1},
+    {t:"   Cash: "+ngn(T.c),s:11},
+    {t:"   Transfer/POS: "+ngn(T.tr),s:11},
+    {t:"Total Expenses: "+ngn(T.e),s:12,b:1},
+    {t:"NET PROFIT: "+ngn(T.s-T.e),s:15,b:1},
+    {t:" ",s:8},
+    {t:"Today's Transactions ("+T.a.length+")",s:13,b:1}
+  ];
+  T.a.forEach((e,i)=>{
+    const tag=e.type==="expense"?"EXPENSE":e.type==="debt"?"CREDIT":"SALE";
+    const desc=[e.party,itemLabel(e),e.note,e.by?"by "+e.by:""].filter(Boolean).join(" | ");
+    L.push({t:`${i+1}. [${tag}] ${e.type==="expense"?"-":"+"} ${ngn(e.amount)}  ${desc}`,s:10});
+  });
+  L.push({t:" ",s:8},{t:"Debtors Owing: "+ngn(T.owed)+" ("+T.owing.length+")",s:13,b:1});
+  T.owing.forEach(d=>L.push({t:`• ${d.party||"Customer"}: ${ngn(d.amount)} (${d.date})${d.note?" - "+d.note:""}`,s:10}));
+  L.push({t:" ",s:8},{t:"Generated on KoboDesk.ng",s:9});
+  return makePdf(L);
+}
+
+/* Reports / Insights with Dropdown Selection (All, Sales, Credit, Stock) */
+function openInsights(){renderInsights();$("#insd").showModal()}
+function renderInsights(){
+  const n=S.range,rv=S.reportView||"all",days=[];
+  for(let i=n-1;i>=0;i--)days.push(new Date(Date.now()-i*864e5).toLocaleDateString("en-CA"));
+  const inRange=all().filter(x=>days.includes(x.date));
+  const by={},staff={};days.forEach(d=>by[d]={s:0,e:0});
+  inRange.forEach(x=>{
+    const b=by[x.date];if(!b)return;
+    if(x.type==="expense")b.e+=x.amount;
+    else if(x.type==="sale"||(x.type==="debt"&&x.paid)){b.s+=x.amount;if(x.by)staff[x.by]=(staff[x.by]||0)+x.amount}
+  });
+  const sales=days.reduce((a,d)=>a+by[d].s,0),exp=days.reduce((a,d)=>a+by[d].e,0),max=Math.max(1,...days.map(d=>by[d].s));
+  const salesTx=inRange.filter(x=>x.type==="sale"||(x.type==="debt"&&x.paid));
+  const creditTx=all().filter(x=>x.type==="debt");
+  const unpaidCredit=creditTx.filter(x=>!x.paid);
+  const totalOwed=unpaidCredit.reduce((a,x)=>a+x.amount,0);
+  const worth=S.stock.reduce((a,i)=>a+Math.max(0,stockLeft(i))*(i.cost||0),0);
+  const retailWorth=S.stock.reduce((a,i)=>a+Math.max(0,stockLeft(i))*(i.price||0),0);
+
+  let bodyHtml="";
+  if(rv==="all"){
+    bodyHtml=`
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><span class="lbl">Sales (${n}d)</span><b>${ngn(sales)}</b></div>
+      <div class="stat"><span class="lbl">Expenses (${n}d)</span><b>${ngn(exp)}</b></div>
+      <div class="stat"><span class="lbl">Net Profit</span><b style="color:var(--g7)">${ngn(sales-exp)}</b></div>
+      <div class="stat"><span class="lbl">Total Credit Owed</span><b style="color:#d97706">${ngn(totalOwed)}</b></div>
+    </div>
+    <h4>Daily Sales Trend (${n} days)</h4>
+    <div class="chart">${days.map(d=>`<div><div class="bar" style="height:${Math.round(by[d].s/max*90)+3}px"></div>${n===7?d.slice(8):""}</div>`).join("")}</div>
+    ${Object.keys(staff).length?`<h4>Sales by Staff</h4>`+Object.entries(staff).sort((a,b)=>b[1]-a[1]).map(t=>`<div class="li"><b>${esc(t[0])}</b><span class="amt s">${ngn(t[1])}</span></div>`).join(""):""}`;
+  }else if(rv==="sales"){
+    const cashTot=salesTx.filter(x=>x.method!=="transfer").reduce((a,x)=>a+x.amount,0);
+    const trTot=salesTx.filter(x=>x.method==="transfer").reduce((a,x)=>a+x.amount,0);
+    bodyHtml=`
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><span class="lbl">Total Sales (${n}d)</span><b>${ngn(sales)}</b></div>
+      <div class="stat"><span class="lbl">Transactions</span><b>${salesTx.length}</b></div>
+      <div class="stat"><span class="lbl">Cash Sales</span><b>${ngn(cashTot)}</b></div>
+      <div class="stat"><span class="lbl">Transfer / POS</span><b>${ngn(trTot)}</b></div>
+    </div>
+    <h4>Sales Log (Last ${n} days)</h4>
+    ${salesTx.length?salesTx.slice(0,40).map(x=>`<div class="li"><div><b>${esc(itemLabel(x)||x.note||"Sale")}</b><small>${esc(x.date)} · ${x.method==="transfer"?"Transfer":"Cash"}${x.by?" · "+esc(x.by):""}</small></div><span class="amt s">${ngn(x.amount)}</span></div>`).join(""):'<div class="empty">No sales in this period.</div>'}`;
+  }else if(rv==="credit"){
+    bodyHtml=`
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><span class="lbl">Unpaid Credit</span><b style="color:#d97706">${ngn(totalOwed)}</b></div>
+      <div class="stat"><span class="lbl">Active Debtors</span><b>${unpaidCredit.length}</b></div>
+    </div>
+    <h4>Credit Report (All Debtors)</h4>
+    ${creditTx.length?creditTx.slice(0,50).map(x=>`<div class="li"><div><b>${esc(x.party||"Customer")}<span class="badge ${x.paid?"ok":""}">${x.paid?"Paid":"Owing"}</span></b><small>${esc(x.date)}${itemLabel(x)?" · "+esc(itemLabel(x)):""}${x.note?" · "+esc(x.note):""}</small></div><span class="amt ${x.paid?"s":"d"}">${ngn(x.amount)}</span></div>`).join(""):'<div class="empty">No credit records yet.</div>'}`;
+  }else if(rv==="stock"){
+    const lowCount=S.stock.filter(i=>stockLeft(i)<=i.low).length;
+    bodyHtml=`
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><span class="lbl">Total Products</span><b>${S.stock.length}</b></div>
+      <div class="stat"><span class="lbl">Low Stock Items</span><b style="color:#e11d48">${lowCount}</b></div>
+      ${!isStaff()?`<div class="stat"><span class="lbl">Cost Value</span><b>${ngn(worth)}</b></div>`:""}
+      <div class="stat"><span class="lbl">Retail Value</span><b>${ngn(retailWorth)}</b></div>
+    </div>
+    <h4>Stock Report</h4>
+    ${S.stock.length?S.stock.map(i=>{const q=Math.max(0,stockLeft(i)),low=q<=i.low;return`<div class="li"><div><b>${esc(i.name)}</b><small>Price: ${ngn(i.price)}${!isStaff()&&i.cost?" · Cost: "+ngn(i.cost):""}</small></div><span class="amt ${low?"e":"s"}">${q} left${low?" ⚠":""}</span></div>`}).join(""):'<div class="empty">No stock items added yet.</div>'}`;
+  }
+
+  $("#insb").innerHTML=`
+    <div class="two" style="margin-top:6px">
+      <select id="repSelect" aria-label="Select Report Type">
+        <option value="all" ${rv==="all"?"selected":""}>All Reports (Overview)</option>
+        <option value="sales" ${rv==="sales"?"selected":""}>Sales Report</option>
+        <option value="credit" ${rv==="credit"?"selected":""}>Credit Report</option>
+        <option value="stock" ${rv==="stock"?"selected":""}>Stock Report</option>
+      </select>
+      <select id="rangeSelect" aria-label="Select Date Range">
+        <option value="7" ${n===7?"selected":""}>Last 7 Days</option>
+        <option value="30" ${n===30?"selected":""}>Last 30 Days</option>
+      </select>
+    </div>
+    ${bodyHtml}
+    <button class="btn alt" id="exportRepPdf" style="width:100%;margin-top:12px">📄 Download ${rv.toUpperCase()} Report PDF</button>`;
+}
+
+function downloadSelectedReportPdf(){
+  const rv=S.reportView||"all",n=S.range;
+  const days=[];for(let i=n-1;i>=0;i--)days.push(new Date(Date.now()-i*864e5).toLocaleDateString("en-CA"));
+  const inRange=all().filter(x=>days.includes(x.date));
+  const L=[{t:`${S.user.shop} - ${rv.toUpperCase()} REPORT`,s:18,b:1},{t:`Period: Last ${n} days (${today()})`,s:11},{t:" ",s:8}];
+  if(rv==="sales"||rv==="all"){
+    const stx=inRange.filter(x=>x.type==="sale"||(x.type==="debt"&&x.paid));
+    L.push({t:`SALES SUMMARY (${stx.length} entries): ${ngn(stx.reduce((a,x)=>a+x.amount,0))}`,s:13,b:1});
+    stx.forEach(x=>L.push({t:`• ${x.date} | ${ngn(x.amount)} | ${x.method} | ${itemLabel(x)||x.note||"Sale"}`,s:10}));
+    L.push({t:" ",s:8});
+  }
+  if(rv==="credit"||rv==="all"){
+    const ctx=all().filter(x=>x.type==="debt");
+    L.push({t:`CREDIT REPORT (${ctx.length} records):`,s:13,b:1});
+    ctx.forEach(x=>L.push({t:`• ${x.date} | ${x.party||"Customer"} | ${ngn(x.amount)} | ${x.paid?"PAID":"OWING"} | ${itemLabel(x)} ${x.note||""}`,s:10}));
+    L.push({t:" ",s:8});
+  }
+  if(rv==="stock"||rv==="all"){
+    L.push({t:`STOCK REPORT (${S.stock.length} items):`,s:13,b:1});
+    S.stock.forEach(i=>L.push({t:`• ${i.name} | Qty: ${Math.max(0,stockLeft(i))} | Sell: ${ngn(i.price)}`,s:10}));
+  }
+  savePdf(makePdf(L),`${rv}-report-${today()}.pdf`);
+}
+
+/* Stock Management */
+async function openStock(){renderStock();$("#stockd").showModal();await syncExtras();renderStock()}
+function renderStock(){
+  const own=!isStaff();
+  $("#stockb").innerHTML=(S.stock.length?S.stock.map(i=>{const q=stockLeft(i),low=q<=i.low;return`<div class="li"><div><b>${esc(i.name)}</b><small>${ngn(i.price)} each${own&&i.cost?" · cost "+ngn(i.cost):""}</small></div><div class="acts"><span class="amt ${low?"e":"s"}">${Math.max(0,q)}${low?" ⚠":""}</span>${own?`<button class="btn xs ghost" data-sa="add" data-id="${esc(i.id)}">＋</button><button class="btn xs ghost" data-sa="price" data-id="${esc(i.id)}">✎</button><button class="btn xs ghost" data-sa="del" data-id="${esc(i.id)}">✕</button>`:""}</div></div>`}).join(""):'<div class="empty">No stock items yet.</div>')
+  +(own?`<form class="f" id="stf" style="margin-top:12px"><input name="name" placeholder="Item name *" required><div class="two"><input name="qty" type="number" step="any" placeholder="Quantity *" required><input name="low" type="number" step="any" placeholder="Low-stock alert at" value="5"></div><div class="two"><input name="cost" type="number" step="any" placeholder="Cost price (₦)"><input name="price" type="number" step="any" placeholder="Selling price (₦) *" required></div><button class="btn alt">Add item</button></form>`:"");
+}
+
+/* Account, Shop Invoice Details & Passwordless Staff (Name + Position) */
+async function openAccount(){
+  $("#accb").innerHTML='<div class="empty">Loading…</div>';$("#accd").showModal();
+  let me=null,st=[];
+  try{me=await api("/me");S.user=me.user;persist()}catch(e){}
+  if(!isStaff()){try{st=(await api("/staff")).staff}catch(e){}}
+  renderAccount(me,st);
+}
+function renderAccount(me,st){
+  const u=S.user,own=!isStaff(),left=Math.max(0,Math.ceil((Math.max(u.trialEnds,u.paidUntil||0)-Date.now())/864e5));
+  $("#accb").innerHTML=`
+    <div class="li"><div><b>${esc(u.shop)}</b><small>${own?"Owner · "+esc(u.phone):"Staff: "+esc(u.name)+" ("+esc(u.position||"Staff")+")"}</small></div><span class="pill2">${u.active?left+" days left":"Expired"}</span></div>`+
+  (own?`
+    <h4>Shop Details (Shown on Invoices)</h4>
+    <form class="f" id="shopf">
+      <input name="shop" value="${esc(u.shop||"")}" placeholder="Shop name *" required>
+      <input name="shopAddress" value="${esc(u.shopAddress||"")}" placeholder="Shop address (e.g. Shop 12, Balogun Market, Lagos)">
+      <input name="shopPhone" value="${esc(u.shopPhone||u.phone||"")}" placeholder="Shop phone number">
+      <button class="btn alt">Save Shop Details</button>
+    </form>
+
+    <h4>Staff Members (No Password Needed)</h4>
+    <p style="font-size:12.5px;color:var(--mut);margin-bottom:8px">Staff sign in using your Shop Phone (<b>${esc(u.phone)}</b>), their Name, and their Position.</p>
+    ${st.length?st.map(s=>`<div class="li"><div><b>${esc(s.name)}</b><small>Position: ${esc(s.position||"Staff")}</small></div><button class="btn xs ghost" data-ua="rmstaff" data-id="${esc(s.id)}">Remove</button></div>`).join(""):'<div class="empty">No staff added yet.</div>'}
+    <form class="f" id="sff" style="margin-top:8px">
+      <div class="two">
+        <input name="name" placeholder="Staff name *" required>
+        <input name="position" placeholder="Position (e.g. Cashier) *" required>
+      </div>
+      <button class="btn alt">Add Staff Member</button>
+    </form>
+
+    <h4>Refer &amp; Earn</h4>
+    <p style="font-size:13px;color:var(--mut)">Friends get 7 extra trial days. You get 7 free days when they pay.</p>
+    <div class="li"><div><b>${esc(u.refCode||"...")}</b><small>${(me&&me.ref.count)||0} friends rewarded</small></div><div class="acts"><button class="btn xs ghost" data-ua="copyref">Copy link</button><button class="btn xs alt" data-ua="shareref">WhatsApp</button></div></div>
+
+    <h4>Daily Reminder</h4>
+    <label class="li" style="cursor:pointer"><span>6:30 PM WhatsApp reminder to close my shop</span><input type="checkbox" id="remtog" style="width:auto" ${u.remind?"checked":""}></label>
+    <button class="btn sm ghost" data-ua="remtest">Send me a test reminder</button>
+    <label class="li" style="cursor:pointer;margin-top:8px"><span>Push notifications on this device</span><input type="checkbox" id="pushtog" style="width:auto"></label>
+  `:`<p style="font-size:13px;color:var(--mut);margin-top:12px">You are signed in as <b>${esc(u.name)}</b> (${esc(u.position||"Staff")}). You can record sales, expenses, credit, and generate invoices.</p>`)+
+  `<button class="btn ghost" style="width:100%;margin-top:14px" data-act="logout" onclick="document.getElementById('accd').close()">Log out</button>`;
+}
+
+/* OTP Password Reset */
+function openOtp(){$("#of").reset();$("#ostep2").style.display="none";$("#osub").textContent="Send code";$("#oerr").textContent="";S.otp=0;$("#otp").showModal()}
+$("#of").onsubmit=async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target)),b=$("#osub");b.disabled=true;$("#oerr").textContent="";
+ try{if(!S.otp){await api("/auth/otp/request",{method:"POST",body:{phone:f.phone}});S.otp=1;$("#ostep2").style.display="grid";b.textContent="Reset password";toast("Code sent by SMS")}
+ else{const d=await api("/auth/otp/reset",{method:"POST",body:f});S.token=d.token;localStorage.kd_token=d.token;S.user=d.user;S.entries=[];S.queue=[];S.stock=[];persist();$("#otp").close();render();sync();toast("Password updated")}}
+ catch(e){$("#oerr").textContent=e.message}finally{b.disabled=false}};
+
+/* Promo Codes */
+async function applyPromo(){const code=$("#promo").value.trim(),m=$("#promoMsg");if(!code)return;
+ try{const d=await api("/promo/apply",{method:"POST",body:{code}});m.style.color="var(--g7)";
+  if(d.type==="days"){S.user=d.user;S.promo="";persist();render();m.textContent="🎉 "+d.value+" free days added to your account!";sync()}
+  else{S.promo=code;m.textContent=d.value+"% off will be applied to your next payment"}}
+ catch(e){S.promo="";m.style.color="#e11d48";m.textContent=e.message}}
+
+document.addEventListener("click",async ev=>{
+  const t=ev.target.closest("button,a");if(!t)return;const a=t.dataset;
+  try{
+    if(a.v==="insights")openInsights();
+    else if(a.v==="stock")openStock();
+    else if(a.v==="account")openAccount();
+    else if(a.rcpt){const e=all().find(x=>x.id===a.rcpt);if(e)savePdf(invoicePdf(e),"invoice-"+e.id.slice(0,8).toUpperCase()+".pdf")}
+    else if(t.id==="cpdf")savePdf(reportPdf(),"daily-close-"+today()+".pdf");
+    else if(t.id==="exportRepPdf")downloadSelectedReportPdf();
+    else if(t.id==="forgot"){ev.preventDefault();$("#auth").close();openOtp()}
+    else if(t.id==="promoBtn")applyPromo();
+    else if(a.sa==="add"){const n=+prompt("Quantity to add");if(n){await api("/stock/restock",{method:"POST",body:{id:a.id,add:n}});await syncExtras();renderStock()}}
+    else if(a.sa==="price"){const i=S.stock.find(x=>x.id===a.id),v=i&&prompt("Selling price (₦)",i.price);if(v!==null&&v!==false&&v!==""&&+v>=0){await api("/stock",{method:"POST",body:{items:[{...i,price:+v,keepQty:true}]}});await syncExtras();renderStock()}}
+    else if(a.sa==="del"){if(confirm("Remove this item?")){await api("/stock/remove",{method:"POST",body:{id:a.id}});await syncExtras();renderStock()}}
+    else if(a.ua==="copyref"){await navigator.clipboard.writeText(location.origin+"/?ref="+S.user.refCode);toast("Link copied")}
+    else if(a.ua==="shareref")open("https://wa.me/?text="+encodeURIComponent("Run your shop the easy way with KoboDesk. Use my code "+S.user.refCode+" for 7 extra free days: "+location.origin+"/?ref="+S.user.refCode),"_blank","noopener");
+    else if(a.ua==="remtest"){await api("/me/reminder-test",{method:"POST"});toast("Test reminder sent")}
+    else if(a.ua==="rmstaff"){if(confirm("Remove this staff member?")){await api("/staff/remove",{method:"POST",body:{id:a.id}});openAccount()}}
+  }catch(e){toast(e.message)}
+});
+
+document.addEventListener("submit",async ev=>{
+  const f=ev.target;
+  if(!["stf","sff","shopf"].includes(f.id))return;
+  ev.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  try{
+    if(f.id==="stf"){await api("/stock",{method:"POST",body:{items:[{id:uid(),name:d.name,qty:+d.qty,cost:+d.cost||0,price:+d.price,low:d.low===""?5:+d.low}]}});await syncExtras();renderStock();toast("Item added")}
+    else if(f.id==="sff"){await api("/staff",{method:"POST",body:d});toast("Staff member added");openAccount()}
+    else if(f.id==="shopf"){const res=await api("/me/settings",{method:"POST",body:d});S.user=res.user;persist();render();toast("Shop details saved")}
+  }catch(e){toast(e.message)}
+});
+
+document.addEventListener("change",async ev=>{
+  if(ev.target.id==="repSelect"){S.reportView=ev.target.value;renderInsights();return}
+  if(ev.target.id==="rangeSelect"){S.range=+ev.target.value;renderInsights();return}
+  if(ev.target.id==="remtog"){
+    const on=ev.target.checked;
+    try{const d=await api("/me/settings",{method:"POST",body:{remind:on}});S.user=d.user;persist();toast(on?"Daily reminder on":"Daily reminder off")}
+    catch(e){toast(e.message);ev.target.checked=!on}
+  }
+});
+
+(function(){const q=new URLSearchParams(location.search).get("ref");if(q&&!S.token){$("#refin").value=q.toUpperCase();setMode("register");$("#auth").showModal();history.replaceState({},"","/")}})();
+(async()=>{
+  if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  const ref=new URLSearchParams(location.search).get("reference");
+  if(ref&&S.token){history.replaceState({},"","/");try{const d=await api("/billing/verify?reference="+encodeURIComponent(ref));S.user=d.user;persist();toast(d.verified?"Payment received. Thank you!":"Payment not confirmed yet")}catch(e){toast(e.message)}}
+  render();sync();handleLaunch();registerBg();bgMirror();setInterval(()=>{render();sync()},60000);
+})();
+
+/* ===== PWA Shortcuts, Share Target, Protocol & File Handlers, Push & Background Sync ===== */
+function openForm(type,pre){pre=pre||{};if(!S.token||!S.user){setMode("login");$("#auth").showModal();return false}
+ switchEntryTab(type);const f=$("#ef");
+ if(pre.amount)f.amount.value=pre.amount;if(pre.note)f.note.value=pre.note;(pre.focus==="note"?f.note:f.amount).focus();return true}
+function parseAmount(t){const m=String(t||"").match(/(?:₦|NGN|N)\s?(\d[\d,]*(?:\.\d+)?)/i);return m?Math.round(parseFloat(m[1].replace(/,/g,""))):0}
+function handleLaunch(){const p=new URLSearchParams(location.search);let act=p.get("action"),pre={};
+ if(p.get("protocol")){try{const u=new URL(decodeURIComponent(p.get("protocol")));act=u.hostname||u.pathname.replace(/^\/+/,"");
+  const a=Math.round(+u.searchParams.get("amount"));if(a>0)pre.amount=a;if(u.searchParams.get("note"))pre.note=u.searchParams.get("note").slice(0,120)}catch{}}
+ if(p.has("text")||p.has("title")||p.has("url")){act="sale";const t=[p.get("title"),p.get("text"),p.get("url")].filter(Boolean).join(" ");pre.note=t.slice(0,120);const a=parseAmount(t);if(a>0)pre.amount=a;toast("Shared text added. Check the amount and save.")}
+ if(!act)return;
+ if(act==="sale"||act==="expense"||act==="debt")openForm(act,pre);
+ else if(act==="note")openForm("expense",{focus:"note"});
+ else if(act==="close"){if(S.token&&S.user){$("#cmsg").textContent=report();$("#cd").showModal()}else{setMode("login");$("#auth").showModal()}}
+ else if(act==="insights"&&S.token)openInsights();
+ else if(act==="stock"&&S.token)openStock();
+ else if(act==="import"&&!(S.token&&S.user)){setMode("login");$("#auth").showModal()}
+ history.replaceState({},"","/")}
+function csvRows(t){const r=[];let row=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch==='"')q=true;else if(ch===","){row.push(c);c=""}
+ else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(c);c="";if(row.some(x=>x.trim()))r.push(row);row=[]}else c+=ch}
+ row.push(c);if(row.some(x=>x.trim()))r.push(row);return r}
+function importCsv(text){const R=csvRows(text.replace(/^\uFEFF/,""));if(R.length<2)return toast("The CSV file is empty");
+ const H=R[0].map(h=>h.trim().toLowerCase()),ix=k=>H.indexOf(k);if(ix("amount")<0)return toast("CSV needs a header row with at least: type, amount");
+ let n=0;for(const r of R.slice(1,501)){const g=k=>ix(k)<0?"":(r[ix(k)]||"").trim();
+  const amount=Math.round(+g("amount").replace(/[₦,\s]/g,"")),type=(g("type")||"sale").toLowerCase();if(!(amount>0&&amount<1e9)||!["sale","expense","debt"].includes(type))continue;
+  let ph=g("phone").replace(/\D/g,"");if(ph.startsWith("0"))ph="234"+ph.slice(1);if(!/^234[789]\d{9}$/.test(ph))ph="";
+  const d=g("date");S.queue.push({id:uid(),date:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:today(),ts:Date.now()+n,paid:false,method:g("method").toLowerCase()==="transfer"?"transfer":"cash",party:g("party").slice(0,60),phone:ph,note:g("note").slice(0,120),type,amount});n++}
+ persist();render();sync();toast(n?n+" entries imported":"No valid rows found")}
+if("launchQueue"in window)launchQueue.setConsumer(async lp=>{if(!lp.files||!lp.files.length)return;
+ if(!S.token||!S.user){toast("Log in first, then open the file again");setMode("login");$("#auth").showModal();return}
+ for(const h of lp.files){try{importCsv(await(await h.getFile()).text())}catch{toast("Could not read that file")}}});
+
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("kd-bg",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function bgMirror(){try{const db=await idb(),tx=db.transaction("kv","readwrite"),s=tx.objectStore("kv");
+ if(!S.token){s.clear()}else{const T=totals();s.put({token:S.token,queue:S.queue},"auth");s.put({date:today(),net:T.s-T.e,sales:T.s,exp:T.e,owed:T.owed,debtors:T.owing.length,count:T.a.length,shop:S.user?S.user.shop:"",ts:Date.now()},"summary")}
+ tx.oncomplete=()=>db.close();
+ if("serviceWorker"in navigator){const r=await navigator.serviceWorker.ready;if(S.token&&S.queue.length&&r.sync)r.sync.register("kd-sync");}}catch{}}
+async function registerBg(){try{const r=await navigator.serviceWorker.ready;
+ if("periodicSync"in r){const st=await navigator.permissions.query({name:"periodic-background-sync"});if(st.state==="granted")await r.periodicSync.register("kd-daily",{minInterval:6*36e5})}}catch{}}
+if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.type==="kd-synced"&&S.token)sync()});
+
+const b64=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+const pushOk=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window;
+async function pushOn(){if(!pushOk())throw new Error("Push notifications are not supported on this device");
+ const d=await api("/push/key");if(!d.key)throw new Error("Push is not set up on the server yet");
+ if(await Notification.requestPermission()!=="granted")throw new Error("Notifications are blocked in your browser settings");
+ const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(d.key)});
+ await api("/push/subscribe",{method:"POST",body:{subscription:sub.toJSON()}})}
+async function pushOff(){const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+ if(sub){try{await api("/push/unsubscribe",{method:"POST",body:{endpoint:sub.endpoint}})}catch{}await sub.unsubscribe()}}
+async function syncPushToggle(){const t=$("#pushtog");if(!t)return;if(!pushOk()){t.closest("label").style.display="none";return}
+ try{const reg=await navigator.serviceWorker.ready;t.checked=!!(await reg.pushManager.getSubscription())&&Notification.permission==="granted"}catch{}}
+const _ra=renderAccount;renderAccount=function(me,st){_ra(me,st);syncPushToggle()};
+document.addEventListener("change",async ev=>{if(ev.target.id!=="pushtog")return;const on=ev.target.checked;
+ try{on?await pushOn():await pushOff();toast(on?"Push notifications on":"Push notifications off")}catch(e){toast(e.message);ev.target.checked=!on}});
+</script>
+</body></html>
